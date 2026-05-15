@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Mateo Castellano · Psicólogo en Palermo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--crema:#FCFAF7;--dorado:#9B8A70;--dorado-hover:#7D6E58;--texto:#3E3A37;--texto-claro:#6B635B;--borde:rgba(180,160,130,0.25);--transicion:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94)}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;background:var(--crema);color:var(--texto);line-height:1.6;overflow-x:hidden}
+        h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+        .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:var(--transicion);background:transparent}
+        .navbar.scrolled{background:rgba(252,250,247,0.85);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(0,0,0,0.04);border-bottom:1px solid var(--borde);padding:1rem 2rem}
+        .logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--texto)}
+        .logo span{color:var(--dorado)}
+        .nav-links{display:flex;gap:2.2rem;list-style:none}
+        .nav-links a{text-decoration:none;color:var(--texto);font-weight:500;font-size:0.95rem;cursor:pointer;font-family:'Manrope',sans-serif;transition:color 0.3s}
+        .nav-links a:hover{color:var(--dorado)}
+        .hamburger{display:none;flex-direction:column;gap:6px;background:none;border:none;cursor:pointer;z-index:1001}
+        .hamburger span{width:28px;height:2.5px;background:var(--texto);display:block;transition:0.3s;border-radius:2px}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+        .btn{padding:0.85rem 2.2rem;border-radius:50px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:var(--transicion);cursor:pointer;font-family:'Manrope',sans-serif;font-size:0.95rem;border:none}
+        .btn-primary{background:var(--dorado);color:#fff;box-shadow:0 8px 25px rgba(155,138,112,0.25)}
+        .btn-primary:hover{background:var(--dorado-hover);transform:translateY(-2px)}
+        .btn-outline{background:transparent;border:1.5px solid var(--dorado);color:var(--texto)}
+        .btn-outline:hover{background:rgba(155,138,112,0.05)}
+        .whatsapp-float{position:fixed;bottom:2rem;right:2rem;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:999;box-shadow:0 10px 30px rgba(37,211,102,0.3);animation:pulse 2s infinite;text-decoration:none}
+        @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.4)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+        .edit-toggle{position:fixed;bottom:2rem;left:2rem;background:#fff;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:999;cursor:pointer;border:1.5px solid #ddd;font-size:1.3rem;transition:var(--transicion);box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+        .edit-toggle.active{background:#2D5A27;color:#fff;border-color:#2D5A27}
+        body.edit-mode [data-editable]{outline:2px dashed var(--dorado)!important;outline-offset:4px;background:rgba(155,138,112,0.04);cursor:text}
+        .img-edit-btn{display:none;position:absolute;top:10px;right:10px;background:#fff;padding:6px 14px;border-radius:20px;font-size:0.8rem;cursor:pointer;border:1px solid #ccc;z-index:5;font-family:'Manrope',sans-serif;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+        body.edit-mode .img-edit-btn{display:block}
+        section{padding:5rem 0}
+        .hero{min-height:100vh;display:flex;align-items:center;padding-top:4rem;background:radial-gradient(ellipse at 75% 30%,rgba(225,215,195,0.25),transparent 55%)}
+        .hero-grid{display:flex;align-items:center;gap:4rem;flex-wrap:wrap}
+        .hero-text{flex:1;min-width:300px}
+        .hero-text h1{font-size:clamp(2.5rem,6vw,3.8rem);line-height:1.15;margin-bottom:1.5rem}
+        .hero-text p{font-size:1.15rem;color:var(--texto-claro);margin-bottom:2rem;max-width:500px}
+        .hero-image{width:320px;height:320px;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,0.08);flex-shrink:0;border:4px solid rgba(255,255,255,0.8)}
+        .hero-image img{width:100%;height:100%;object-fit:cover}
+        .section-label{font-family:'Manrope',sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:2px;color:var(--dorado);margin-bottom:0.8rem;font-weight:600}
+        .section-title{font-size:clamp(2rem,4vw,2.6rem);margin-bottom:2rem;color:var(--texto)}
+        .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;align-items:center}
+        .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+        .card{background:#fff;padding:2rem;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,0.04);transition:var(--transicion);border:1px solid var(--borde)}
+        .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.08);border-color:rgba(155,138,112,0.35)}
+        .card-icon{font-size:2rem;margin-bottom:1rem;width:55px;height:55px;background:rgba(155,138,112,0.08);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--dorado)}
+        .card h3{font-size:1.3rem;margin-bottom:0.6rem}
+        .card p{color:var(--texto-claro);font-size:0.95rem}
+        .about-image{width:280px;height:280px;border-radius:50%;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.04);border:3px solid #fff;position:relative;flex-shrink:0}
+        .about-image img{width:100%;height:100%;object-fit:cover}
+        .stat-number{font-size:2.5rem;font-weight:700;color:var(--dorado);font-family:'Playfair Display',serif}
+        .carousel-container{position:relative;overflow:hidden;padding:0 3rem}
+        .carousel-track{display:flex;gap:2rem;transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);cursor:grab}
+        .testimonial-card{min-width:300px;flex:0 0 300px;background:#fff;padding:2rem;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,0.04);border:1px solid var(--borde)}
+        .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:#fff;border:1.5px solid var(--borde);width:48px;height:48px;border-radius:50%;cursor:pointer;z-index:10;transition:var(--transicion);font-size:1.2rem;display:flex;align-items:center;justify-content:center;color:var(--texto)}
+        .carousel-btn:hover{background:var(--dorado);color:#fff;border-color:var(--dorado)}
+        .carousel-btn.prev{left:0}.carousel-btn.next{right:0}
+        .faq-item{border-bottom:1px solid var(--borde);cursor:pointer;padding:1.3rem 0}
+        .faq-question{font-weight:600;font-size:1.1rem;font-family:'Manrope',sans-serif;display:flex;justify-content:space-between;align-items:center}
+        .faq-icon{font-size:1.5rem;transition:transform 0.3s;color:var(--dorado)}
+        .faq-item.open .faq-icon{transform:rotate(45deg)}
+        .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.25,0.46,0.45,0.94),padding 0.3s;color:var(--texto-claro)}
+        .faq-item.open .faq-answer{max-height:200px;padding-top:0.8rem}
+        .cta-section{text-align:center;background:radial-gradient(circle at center,rgba(225,215,195,0.2),transparent 70%);border-radius:40px;padding:4rem 2rem}
+        footer{text-align:center;padding:3rem 0;border-top:1px solid var(--borde);background:#FAF7F3}
+        footer a{color:var(--dorado);text-decoration:none}
+        @media(max-width:768px){
+            .nav-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(252,250,247,0.98);flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;z-index:1000}
+            .nav-links.active{display:flex}.hamburger{display:flex}
+            .hero-grid{flex-direction:column-reverse;text-align:center}
+            .hero-image{width:260px;height:260px;margin:0 auto}
+            .carousel-container{padding:0 2.5rem}
+            .testimonial-card{min-width:280px;flex:0 0 280px}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="logo">Dr. Mateo <span>Castellano</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="irA('inicio')">Inicio</a></li>
+            <li><a onclick="irA('sobre')">Sobre mí</a></li>
+            <li><a onclick="irA('servicios')">Servicios</a></li>
+            <li><a onclick="irA('testimonios')">Testimonios</a></li>
+            <li><a onclick="irA('faq')">FAQ</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </nav>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1 data-editable>Un espacio para<br>volver a vos</h1>
+                    <p data-editable>Psicoterapia individual y de pareja con enfoque humano, profesional y absolutamente confidencial. Presencial en Palermo u online.</p>
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                        <a href="https://wa.me/542346690126?text=Hola%20Dr.%20Castellano,%20quisiera%20agendar%20una%20consulta" target="_blank" class="btn btn-primary">✨ Agendar consulta</a>
+                        <button onclick="irA('servicios')" class="btn btn-outline">Conocer más ↓</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img id="heroImage" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="Dr. Mateo Castellano">
+                    <div class="img-edit-btn" onclick="cambiarImagen('heroImage')">📷 Cambiar foto</div>
+                </div>
+            </div>
+        </section>
+        <section id="sobre">
+            <div class="container">
+                <p class="section-label">Sobre el profesional</p>
+                <h2 class="section-title" data-editable>Conocé a tu psicólogo</h2>
+                <div class="grid-2">
+                    <div class="about-image"><img id="aboutImage" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" alt="Foto profesional"><div class="img-edit-btn" onclick="cambiarImagen('aboutImage')">📷 Cambiar foto</div></div>
+                    <div>
+                        <p data-editable style="font-size:1.1rem;margin-bottom:1.5rem;">Soy Mateo Castellano, psicólogo clínico especializado en ansiedad, estrés y terapia vincular. Desde hace más de una década, acompaño a personas y parejas a reconectar con su bienestar emocional en un espacio libre de juicios, cálido y profesional.</p>
+                        <p data-editable style="color:var(--texto-claro);">Mi enfoque integra herramientas cognitivo-conductuales con una mirada profundamente humana. Cada proceso es único y merece ser tratado con el máximo respeto y dedicación.</p>
+                        <div style="display:flex;gap:3rem;margin-top:2rem;"><div><span class="stat-number">+12</span><br><span data-editable>años de experiencia</span></div><div><span class="stat-number">900+</span><br><span data-editable>pacientes acompañados</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="servicios" style="background:rgba(245,240,232,0.3);">
+            <div class="container">
+                <p class="section-label">Servicios</p>
+                <h2 class="section-title" data-editable>Cómo podemos trabajar</h2>
+                <p style="color:var(--texto-claro);margin-bottom:2rem;" data-editable>Modalidades adaptadas a tu momento y necesidad real.</p>
+                <div class="grid-3">
+                    <div class="card"><div class="card-icon">🧠</div><h3 data-editable>Terapia individual</h3><p data-editable>Proceso de autoconocimiento y gestión emocional para recuperar el equilibrio.</p></div>
+                    <div class="card"><div class="card-icon">🌿</div><h3 data-editable>Ansiedad y estrés</h3><p data-editable>Herramientas concretas para calmar la mente y recuperar el control.</p></div>
+                    <div class="card"><div class="card-icon">❤️</div><h3 data-editable>Terapia de pareja</h3><p data-editable>Espacio de diálogo seguro para sanar y fortalecer el vínculo amoroso.</p></div>
+                    <div class="card"><div class="card-icon">✨</div><h3 data-editable>Desarrollo personal</h3><p data-editable>Potenciá tu mejor versión con objetivos claros y acompañamiento cercano.</p></div>
+                    <div class="card"><div class="card-icon">💻</div><h3 data-editable>Sesiones online</h3><p data-editable>Terapia desde donde estés, con total confidencialidad y flexibilidad horaria.</p></div>
+                </div>
+            </div>
+        </section>
+        <section id="testimonios" style="background:rgba(245,240,232,0.3);">
+            <div class="container">
+                <p class="section-label">Testimonios</p>
+                <h2 class="section-title" data-editable>Lo que dicen los pacientes</h2>
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="testimonial-card"><div style="color:#E5B73B;margin-bottom:0.8rem;">★★★★★</div><p data-editable style="font-style:italic;">"Mateo me ayudó a superar una etapa de mucha ansiedad. Su forma de escuchar y guiar es excepcional. Volví a sentirme yo misma."</p><strong data-editable style="color:var(--dorado);">— Carolina M., 34 años</strong></div>
+                        <div class="testimonial-card"><div style="color:#E5B73B;margin-bottom:0.8rem;">★★★★★</div><p data-editable style="font-style:italic;">"Las sesiones online superaron mis expectativas. Es muy profesional y cálido a la vez. Recomiendo absolutamente."</p><strong data-editable style="color:var(--dorado);">— Tomás R., 28 años</strong></div>
+                        <div class="testimonial-card"><div style="color:#E5B73B;margin-bottom:0.8rem;">★★★★★</div><p data-editable style="font-style:italic;">"Terapia de pareja que realmente funciona. Aprendimos a comunicarnos sin lastimarnos. Gracias Mateo."</p><strong data-editable style="color:var(--dorado);">— Lucía y Juan, 41 años</strong></div>
+                        <div class="testimonial-card"><div style="color:#E5B73B;margin-bottom:0.8rem;">★★★★★</div><p data-editable style="font-style:italic;">"El espacio seguro que siempre busqué. Sin juicios, con mucha empatía y profesionalismo."</p><strong data-editable style="color:var(--dorado);">— Martina G., 26 años</strong></div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="moverCarrusel(-1)">‹</button>
+                    <button class="carousel-btn next" onclick="moverCarrusel(1)">›</button>
+                </div>
+            </div>
+        </section>
+        <section id="faq">
+            <div class="container" style="max-width:800px;">
+                <p class="section-label">FAQ</p>
+                <h2 class="section-title" data-editable>Preguntas frecuentes</h2>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span data-editable>¿Cómo funcionan las sesiones?</span><span class="faq-icon">+</span></div><div class="faq-answer"><p data-editable>Las sesiones son espacios de 50 minutos donde conversamos en un entorno absolutamente confidencial. Trabajamos con objetivos claros y herramientas prácticas adaptadas a tu situación.</p></div></div>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span data-editable>¿Se pueden hacer online?</span><span class="faq-icon">+</span></div><div class="faq-answer"><p data-editable>Sí. Las sesiones online tienen la misma calidad y calidez que las presenciales. Solo necesitás conexión estable y un espacio privado.</p></div></div>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span data-editable>¿Cuánto dura cada consulta?</span><span class="faq-icon">+</span></div><div class="faq-answer"><p data-editable>Cada consulta dura aproximadamente 50 minutos, el tiempo ideal para profundizar sin agotar la atención.</p></div></div>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span data-editable>¿Cómo puedo reservar?</span><span class="faq-icon">+</span></div><div class="faq-answer"><p data-editable>Muy simple: escribime por WhatsApp al +54 2346 690126 y coordinamos el primer encuentro. Respondo personalmente cada mensaje.</p></div></div>
+            </div>
+        </section>
+        <section><div class="container cta-section"><h2 data-editable style="font-size:2.4rem;margin-bottom:1rem;">Empezá hoy tu transformación</h2><p data-editable style="color:var(--texto-claro);margin-bottom:2rem;font-size:1.1rem;">Un espacio seguro, profesional y humano te está esperando. No postergues más tu bienestar.</p><a href="https://wa.me/542346690126?text=Hola%20Dr.%20Castellano,%20quisiera%20agendar%20una%20consulta" target="_blank" class="btn btn-primary" style="font-size:1.1rem;padding:1rem 2.8rem;">💬 Quiero agendar mi consulta</a></div></section>
+    </main>
+    <footer>
+        <p style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem;">Dr. Mateo Castellano</p>
+        <p data-editable>📍 Palermo, Buenos Aires, Argentina</p>
+        <p data-editable>✉️ consultas@mateocastellano.com</p>
+        <p>📱 <a href="https://wa.me/542346690126?text=Hola%20Dr.%20Castellano,%20quisiera%20agendar%20una%20consulta" target="_blank">+54 2346 690126</a></p>
+        <p style="margin-top:1.5rem;font-size:0.85rem;color:var(--texto-claro);">© 2025 Dr. Mateo Castellano · Todos los derechos reservados</p>
+    </footer>
+    <a href="https://wa.me/542346690126?text=Hola%20Dr.%20Castellano,%20quisiera%20agendar%20una%20consulta" target="_blank" class="whatsapp-float" title="Agendar consulta"><svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg></a>
+    <button class="edit-toggle" id="editToggle" onclick="toggleModoEdicion()" title="Modo edición">✎</button>
+    <script>
+        function irA(id){const s=document.getElementById(id);if(s)s.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('navLinks').classList.remove('active');document.getElementById('hamburger').classList.remove('active')}
+        function toggleMenu(){document.getElementById('hamburger').classList.toggle('active');document.getElementById('navLinks').classList.toggle('active')}
+        window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+        function toggleFaq(i){const o=i.classList.contains('open');document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));if(!o)i.classList.add('open')}
+        let idx=0,auto;
+        function moverCarrusel(d){const t=document.getElementById('carouselTrack'),c=t.children,w=c[0].offsetWidth+32,v=window.innerWidth<600?1:window.innerWidth<900?2:3,m=Math.max(0,c.length-v);idx+=d;if(idx<0)idx=m;if(idx>m)idx=0;t.style.transform=`translateX(-${idx*w}px)`;clearInterval(auto);auto=setInterval(()=>moverCarrusel(1),4000)}
+        document.getElementById('carouselTrack').addEventListener('touchstart',e=>{window.tx=e.touches[0].clientX});
+        document.getElementById('carouselTrack').addEventListener('touchend',e=>{const d=window.tx-e.changedTouches[0].clientX;if(Math.abs(d)>40)moverCarrusel(d>0?1:-1)});
+        auto=setInterval(()=>moverCarrusel(1),4000);
+        window.addEventListener('resize',()=>{const t=document.getElementById('carouselTrack'),c=t.children,v=window.innerWidth<600?1:window.innerWidth<900?2:3,m=Math.max(0,c.length-v);if(idx>m)idx=m;t.style.transform=`translateX(-${idx*(c[0].offsetWidth+32)}px)`});
+        let editMode=false;
+        function toggleModoEdicion(){editMode=!editMode;const b=document.body,g=document.getElementById('editToggle');if(editMode){b.classList.add('edit-mode');g.classList.add('active');g.innerHTML='✓';document.querySelectorAll('[data-editable]').forEach(e=>e.setAttribute('contenteditable','true'))}else{b.classList.remove('edit-mode');g.classList.remove('active');g.innerHTML='✎';document.querySelectorAll('[data-editable]').forEach(e=>e.setAttribute('contenteditable','false'));guardar()}}
+        function guardar(){const d={textos:{},imagenes:{}};document.querySelectorAll('[data-editable]').forEach((e,i)=>{d.textos[i]=e.innerHTML});['heroImage','aboutImage'].forEach(id=>{const i=document.getElementById(id);if(i)d.imagenes[id]=i.src});localStorage.setItem('psw',JSON.stringify(d))}
+        function cargar(){const s=localStorage.getItem('psw');if(!s)return;try{const d=JSON.parse(s);document.querySelectorAll('[data-editable]').forEach((e,i)=>{if(d.textos&&d.textos[i])e.innerHTML=d.textos[i]});if(d.imagenes)Object.keys(d.imagenes).forEach(id=>{const i=document.getElementById(id);if(i&&d.imagenes[id])i.src=d.imagenes[id]})}catch(e){}}
+        function cambiarImagen(id){if(!editMode){alert('⚠️ Activá el modo edición primero (botón ✎ abajo a la izquierda)');return}const u=prompt('📷 Pegá el enlace (URL) de la nueva imagen:');if(u&&u.trim()){document.getElementById(id).src=u.trim();guardar()}}
+        cargar();
+        const obs=new IntersectionObserver(e=>{e.forEach(n=>{if(n.isIntersecting){n.target.style.opacity='1';n.target.style.transform='translateY(0)'}})},{threshold:0.1});
+        document.querySelectorAll('.card,.hero-text,.section-title').forEach(e=>{e.style.opacity='0';e.style.transform='translateY(20px)';e.style.transition='0.6s ease';obs.observe(e)});
+        document.querySelector('.hero-text').style.opacity='1';document.querySelector('.hero-text').style.transform='translateY(0)';
+    </script>
+</body>
+</html>
